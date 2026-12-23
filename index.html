@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JK Location</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;padding:24px;background:#10243a;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center}
+img{width:100%;max-width:320px;border-radius:32px}
+button,a{display:block;width:100%;max-width:320px;margin:16px auto;padding:16px;border:0;border-radius:16px;background:#c2412a;color:#fff;font:700 18px system-ui,sans-serif;text-decoration:none;box-sizing:border-box}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1>JK Location</h1>
+<img src="jk-512.png" alt="JK location pin">
+<p id="out">See where you are right now.</p>
+<button id="go">Find me</button>
+<a id="map" target="_blank" rel="noopener" hidden>Open map</a>
+<script>
+const out=document.getElementById('out'),map=document.getElementById('map');
+let watching=false;
+document.getElementById('go').onclick=()=>{
+  if(watching)return;
+  watching=true;
+  out.textContent='Finding you…';
+  navigator.geolocation.watchPosition(p=>{
+    const {latitude:a,longitude:b,accuracy:m}=p.coords, spot=a.toFixed(5)+','+b.toFixed(5);
+    out.textContent=spot+' (within '+Math.round(m)+' m)';
+    map.href='https://www.google.com/maps?q='+spot;
+    map.hidden=false;
+  },()=>{out.textContent='Location is off or blocked. Turn it on, then reopen the app.'},{enableHighAccuracy:true});
+};
+</script>
+</body>
+</html>
